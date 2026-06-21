@@ -23,7 +23,7 @@ import { scaleTimeCoeff } from "./preset-slowdown";
 export const GUNTHRY_PINE_TREES_PRESET_KEY =
   "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)";
 
-const TIME_FACTOR   = 0.1;   // 10× slower temporal oscillation
+const TIME_FACTOR = 0.1;   // 10× slower temporal oscillation
 const MOTION_FACTOR = 0.25;  // 4× weaker displacement / kick magnitudes
 const KILL_ECHO_ZOOM = true; // pin echo_zoom to 1.0 — no per-frame zoom pulse
 
@@ -32,15 +32,15 @@ function scaleGunthryMotion(src: string, f: number): string {
     // frame_eqs zoom-kick magnitude (0.05 * (treb*cos*bass_shift))
     .replace(/Math\.abs\(\(0\.05\*/g, `Math.abs((${(0.05 * f).toFixed(4)}*`)
     // pixel_eqs cx / cy oscillation magnitudes
-    .replace(/a\['cx'\]-\(0\.25\*/g,  `a['cx']-(${(0.25 * f).toFixed(4)}*`)
-    .replace(/a\['cy'\]-\(0\.25\*/g,  `a['cy']-(${(0.25 * f).toFixed(4)}*`)
+    .replace(/a\['cx'\]-\(0\.25\*/g, `a['cx']-(${(0.25 * f).toFixed(4)}*`)
+    .replace(/a\['cy'\]-\(0\.25\*/g, `a['cy']-(${(0.25 * f).toFixed(4)}*`)
     // pixel_eqs rot kicks (-0.25, -0.5, +0.25)
     .replace(/a\['rot'\]-\(0\.25\*/g, `a['rot']-(${(0.25 * f).toFixed(4)}*`)
-    .replace(/a\['rot'\]-\(0\.5\*/g,  `a['rot']-(${(0.5 * f).toFixed(4)}*`)
-    .replace(/a\['rot'\]\+\(0\.25\*/g,`a['rot']+(${(0.25 * f).toFixed(4)}*`)
+    .replace(/a\['rot'\]-\(0\.5\*/g, `a['rot']-(${(0.5 * f).toFixed(4)}*`)
+    .replace(/a\['rot'\]\+\(0\.25\*/g, `a['rot']+(${(0.25 * f).toFixed(4)}*`)
     // pixel_eqs dx_r / dy_r kick magnitude (within `equal(thresh,2)*0.015`)
     .replace(/equal\(a\['thresh'\], 2\)\*0\.015/g,
-             `equal(a['thresh'], 2)*${(0.015 * f).toFixed(5)}`);
+      `equal(a['thresh'], 2)*${(0.015 * f).toFixed(5)}`);
 }
 
 function scaleShapeFrameEqs(src: string, f: number): string {
@@ -49,7 +49,7 @@ function scaleShapeFrameEqs(src: string, f: number): string {
     .replace(/3\.1415\)\*0\.01\)\*a\['bass'\]/g, `3.1415)*${(0.01 * f).toFixed(5)})*a['bass']`)
     .replace(/3\.1415\)\*0\.01\)\*a\['treb'\]/g, `3.1415)*${(0.01 * f).toFixed(5)})*a['treb']`)
     .replace(/3\.1415\)\*0\.05\)\*a\['bass'\]/g, `3.1415)*${(0.05 * f).toFixed(5)})*a['bass']`)
-    .replace(/3\.1415\)\*0\.05\)\*a\['mid'\]/g,  `3.1415)*${(0.05 * f).toFixed(5)})*a['mid']`)
+    .replace(/3\.1415\)\*0\.05\)\*a\['mid'\]/g, `3.1415)*${(0.05 * f).toFixed(5)})*a['mid']`)
     // mx / my drift step
     .replace(/0\.0002\*Math\.cos/g, `${(0.0002 * f).toFixed(6)}*Math.cos`)
     .replace(/0\.0002\*Math\.sin/g, `${(0.0002 * f).toFixed(6)}*Math.sin`)
